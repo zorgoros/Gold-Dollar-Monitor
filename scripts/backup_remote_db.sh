@@ -14,7 +14,9 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 BRANCH="${BRANCH:-market-data}"
 
 cd "$REPO"
-git fetch -q origin "$BRANCH"
+# SSH to github.com:22 drops on some networks; the repository is public, so HTTPS needs no login.
+git fetch -q origin "$BRANCH" 2>/dev/null ||
+  git fetch -q "https://github.com/zorgoros/Gold-Dollar-Monitor.git" "+$BRANCH:refs/remotes/origin/$BRANCH"
 
 # `git show` writes the committed blob, so a half-written working file cannot be
 # copied by mistake — the commit is the only thing that exists on that branch.
